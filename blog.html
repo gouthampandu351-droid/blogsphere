@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BlogSphere</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#0f172a,#1e1b4b,#312e81);
+min-height:100vh;
+color:white;
+overflow-x:hidden;
+}
+
+header{
+padding:20px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+backdrop-filter:blur(10px);
+background:rgba(255,255,255,.05);
+position:sticky;
+top:0;
+z-index:100;
+}
+
+.logo{
+font-size:32px;
+font-weight:bold;
+background:linear-gradient(45deg,#38bdf8,#f472b6);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero{
+text-align:center;
+padding:80px 20px;
+}
+
+.hero h1{
+font-size:60px;
+margin-bottom:15px;
+}
+
+.hero span{
+background:linear-gradient(45deg,#22d3ee,#f472b6);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero p{
+font-size:20px;
+color:#cbd5e1;
+}
+
+.container{
+width:90%;
+max-width:1200px;
+margin:auto;
+}
+
+.create-post{
+background:rgba(255,255,255,.08);
+padding:25px;
+border-radius:20px;
+backdrop-filter:blur(15px);
+margin-bottom:40px;
+}
+
+.create-post input,
+.create-post textarea{
+width:100%;
+padding:15px;
+margin-top:10px;
+margin-bottom:15px;
+border:none;
+border-radius:12px;
+outline:none;
+}
+
+.create-post button{
+padding:15px 30px;
+border:none;
+border-radius:12px;
+background:linear-gradient(45deg,#06b6d4,#8b5cf6);
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+.posts{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+gap:25px;
+margin-bottom:50px;
+}
+
+.post{
+background:rgba(255,255,255,.08);
+padding:20px;
+border-radius:20px;
+backdrop-filter:blur(15px);
+animation:fadeIn .5s ease;
+}
+
+.post h2{
+margin-bottom:10px;
+}
+
+.post p{
+color:#dbeafe;
+margin-bottom:15px;
+}
+
+.actions{
+display:flex;
+gap:10px;
+margin-bottom:15px;
+}
+
+.actions button{
+border:none;
+padding:10px 15px;
+border-radius:10px;
+cursor:pointer;
+color:white;
+}
+
+.like{
+background:#ec4899;
+}
+
+.delete{
+background:#ef4444;
+}
+
+.comment-box{
+display:flex;
+gap:10px;
+}
+
+.comment-box input{
+flex:1;
+padding:10px;
+border:none;
+border-radius:10px;
+}
+
+.comment-box button{
+background:#06b6d4;
+border:none;
+padding:10px 15px;
+border-radius:10px;
+color:white;
+cursor:pointer;
+}
+
+.comments{
+margin-top:15px;
+}
+
+.comment{
+background:rgba(255,255,255,.1);
+padding:10px;
+border-radius:10px;
+margin-top:8px;
+}
+
+footer{
+text-align:center;
+padding:25px;
+background:rgba(0,0,0,.2);
+margin-top:50px;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">BlogSphere</div>
+</header>
+
+<section class="hero">
+<h1>Share Your <span>Ideas</span></h1>
+<p>Create Blogs, Like Posts and Engage Through Comments</p>
+</section>
+
+<div class="container">
+
+<div class="create-post">
+<h2>Create New Post</h2>
+
+<input type="text" id="title" placeholder="Blog Title">
+
+<textarea id="content" rows="5" placeholder="Write your blog..."></textarea>
+
+<button onclick="createPost()">Publish Blog</button>
+</div>
+
+<div class="posts" id="posts"></div>
+
+</div>
+
+<footer>
+<h3>BlogSphere | Modern Blogging Platform</h3>
+</footer>
+
+<script>
+
+function createPost(){
+
+const title=document.getElementById("title").value;
+const content=document.getElementById("content").value;
+
+if(title==="" || content===""){
+alert("Please fill all fields");
+return;
+}
+
+const post=document.createElement("div");
+post.className="post";
+
+post.innerHTML=`
+<h2>${title}</h2>
+<p>${content}</p>
+
+<div class="actions">
+<button class="like" onclick="likePost(this)">❤️ Like <span>0</span></button>
+<button class="delete" onclick="this.closest('.post').remove()">🗑 Delete</button>
+</div>
+
+<div class="comment-box">
+<input type="text" placeholder="Write comment">
+<button onclick="addComment(this)">Comment</button>
+</div>
+
+<div class="comments"></div>
+`;
+
+document.getElementById("posts").prepend(post);
+
+document.getElementById("title").value="";
+document.getElementById("content").value="";
+}
+
+function likePost(btn){
+let count=btn.querySelector("span");
+count.innerText=parseInt(count.innerText)+1;
+}
+
+function addComment(btn){
+
+let input=btn.previousElementSibling;
+
+if(input.value==="") return;
+
+let comment=document.createElement("div");
+
+comment.className="comment";
+
+comment.innerText=input.value;
+
+btn.parentElement.nextElementSibling.appendChild(comment);
+
+input.value="";
+}
+</script>
+
+</body>
+</html>
